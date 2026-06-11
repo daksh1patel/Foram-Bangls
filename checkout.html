@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout — Foram Watch House</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <style>
+    .checkout-container {
+      max-width: 1000px;
+      margin: 100px auto 60px;
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 40px;
+    }
+
+    .checkout-form {
+      background: var(--cream);
+      padding: 30px;
+      border-radius: var(--radius-lg);
+      border: 2px solid var(--gold-light);
+    }
+
+    .form-section {
+      margin-bottom: 30px;
+    }
+
+    .form-section h3 {
+      font-size: 1.1rem;
+      margin-bottom: 16px;
+      color: var(--dark);
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 8px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-family: 'Raleway', sans-serif;
+      transition: border-color 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201,168,76,0.1);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .payment-methods {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .payment-method {
+      flex: 1;
+      padding: 14px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.3s;
+      font-weight: 600;
+      color: var(--text-light);
+    }
+
+    .payment-method:hover {
+      border-color: var(--gold);
+      background: rgba(201,168,76,0.05);
+    }
+
+    .payment-method.active {
+      border-color: var(--gold);
+      background: var(--gold-light);
+      color: var(--dark);
+    }
+
+    .order-summary {
+      background: var(--white);
+      padding: 30px;
+      border-radius: var(--radius-lg);
+      border: 2px solid var(--gold-light);
+      height: fit-content;
+      position: sticky;
+      top: 120px;
+    }
+
+    .summary-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid #f0e8d8;
+    }
+
+    .summary-item:last-child {
+      border-bottom: 2px solid var(--gold-light);
+      padding-top: 12px;
+      padding-bottom: 12px;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .summary-item span:first-child {
+      color: var(--text-light);
+      font-size: 0.9rem;
+    }
+
+    .summary-item span:last-child {
+      color: var(--gold-dark);
+      font-weight: 700;
+    }
+
+    .summary-total {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 2px solid var(--gold);
+      text-align: right;
+    }
+
+    .summary-total-amount {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--gold-dark);
+      font-weight: 700;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 16px;
+      margin-top: 20px;
+      background: var(--gold);
+      color: var(--dark);
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: all 0.3s;
+      box-shadow: var(--shadow);
+    }
+
+    .submit-btn:hover {
+      background: var(--gold-dark);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .success-message {
+      display: none;
+      text-align: center;
+      padding: 40px;
+      background: #d4edda;
+      border: 2px solid #28a745;
+      border-radius: 8px;
+      color: #155724;
+    }
+
+    @media (max-width: 768px) {
+      .checkout-container {
+        grid-template-columns: 1fr;
+        margin-top: 80px;
+        padding: 20px;
+      }
+
+      .order-summary {
+        position: static;
+        top: auto;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header id="header">
+    <div class="header-top">
+      <span>Free Shipping on Orders Above ₹999 &nbsp;|&nbsp; Swiss Movement &nbsp;|&nbsp; 2 Year Warranty</span>
+    </div>
+    <nav class="navbar">
+      <div class="nav-logo">
+        <span class="logo-icon">♛</span>
+        <div>
+          <h1>Foram Watch</h1>
+        </div>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html#home" class="nav-link">Home</a></li>
+        <li><a href="index.html#collections" class="nav-link">Collections</a></li>
+        <li><a href="index.html#catalog" class="nav-link">Catalog</a></li>
+        <li><a href="index.html#about" class="nav-link">About</a></li>
+        <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="icon-btn" title="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="22" y2="22"/></svg></button>
+        <button class="icon-btn" title="Wishlist"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        <button class="cart-btn" id="cartBtn">
+          <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="hamburger" id="hamburger">&#9776;</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Checkout -->
+  <main class="checkout-container">
+    <!-- Checkout Form -->
+    <div class="checkout-form">
+      <h2 class="section-title">Checkout</h2>
+
+      <form id="checkoutForm">
+        <!-- Shipping Info -->
+        <div class="form-section">
+          <h3>Shipping Address</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">First Name *</label>
+              <input type="text" id="firstName" placeholder="John" title="Enter your first name" required />
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last Name *</label>
+              <input type="text" id="lastName" placeholder="Doe" title="Enter your last name" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" placeholder="name@example.com" title="Enter your email address" required />
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number *</label>
+            <input type="tel" id="phone" placeholder="+91 98765 43210" title="Enter your phone number" required />
+          </div>
+          <div class="form-group">
+            <label for="address">Address *</label>
+            <input type="text" id="address" placeholder="123 Main Street" title="Enter your shipping address" required />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="city">City *</label>
+              <input type="text" id="city" placeholder="Rajkot" title="Enter your city" required />
+            </div>
+            <div class="form-group">
+              <label for="postalCode">Postal Code *</label>
+              <input type="text" id="postalCode" placeholder="360001" title="Enter your postal code" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="state">State/Province *</label>
+            <input type="text" id="state" placeholder="Gujarat" title="Enter your state or province" required />
+          </div>
+        </div>
+
+        <!-- Payment Method -->
+        <div class="form-section">
+          <h3>Payment Method</h3>
+          <div class="payment-methods">
+            <button type="button" class="payment-method active" data-method="razorpay">
+              <span class="payment-label">💳 Card / UPI Payment</span>
+            </button>
+            <button type="button" class="payment-method" data-method="cod">
+              <span class="payment-label">🚚 Cash on Delivery</span>
+            </button>
+          </div>
+          <div id="paymentInfo" class="payment-info">
+            <p>✓ 100% Safe & Secure | All Cards, UPI, Wallets Accepted</p>
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn">Complete Purchase</button>
+      </form>
+
+      <div id="successMessage" class="success-message">
+        ✓ Order placed successfully! <br>
+        Your order confirmation will be sent to your email shortly.
+      </div>
+    </div>
+
+    <!-- Order Summary -->
+    <aside class="order-summary">
+      <h3 class="section-title">Order Summary</h3>
+      <div id="summaryItems"></div>
+      <div class="summary-total">
+        <span class="summary-total-amount" id="summaryTotal">₹0</span>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // Payment method selection
+    let selectedPaymentMethod = 'razorpay';
+
+    // Setup payment method buttons
+    document.addEventListener('DOMContentLoaded', function() {
+      const paymentMethodBtns = document.querySelectorAll('.payment-method');
+      paymentMethodBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          paymentMethodBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          selectedPaymentMethod = btn.dataset.method;
+          
+          const infoDiv = document.getElementById('paymentInfo');
+          if (selectedPaymentMethod === 'cod') {
+            infoDiv.innerHTML = '<p>✓ Pay when you receive your order at your doorstep</p>';
+          } else {
+            infoDiv.innerHTML = '<p>✓ 100% Safe & Secure | All Cards, UPI, Wallets Accepted</p>';
+          }
+        });
+      });
+    });
+
+    // Check if Razorpay loaded
+    if (!window.Razorpay) {
+      console.warn('Razorpay script loading...');
+    }
+
+    // Load cart from sessionStorage
+    function loadCart() {
+      return JSON.parse(sessionStorage.getItem('foramCart') || '[]');
+    }
+
+    // Generate Order ID
+    function generateOrderId() {
+      return 'ORD-' + Date.now() + '-' + Math.floor(Math.random() * 1000);
+    }
+
+    // Show toast
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.remove('show'), 4000);
+    }
+
+    // Initialize checkout
+    function initCheckout() {
+      const cart = loadCart();
+      const summaryItems = document.getElementById('summaryItems');
+      let total = 0;
+
+      if (cart.length === 0) {
+        summaryItems.innerHTML = '<p style="color: var(--text-light); text-align: center;">No items in cart</p>';
+        const form = document.getElementById('checkoutForm');
+        if (form) form.style.display = 'none';
+        return;
+      }
+
+      summaryItems.innerHTML = cart.map(item => {
+        const itemTotal = item.price * item.qty;
+        total += itemTotal;
+        return `
+          <div class="summary-item">
+            <span>${item.name} x${item.qty}</span>
+            <span>₹${itemTotal.toLocaleString('en-IN')}</span>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('summaryTotal').textContent = `₹${total.toLocaleString('en-IN')}`;
+    }
+
+    // Save order to localStorage
+    function saveOrder(orderData) {
+      const existingOrders = JSON.parse(localStorage.getItem('foramOrders') || '[]');
+      existingOrders.push(orderData);
+      localStorage.setItem('foramOrders', JSON.stringify(existingOrders));
+    }
+
+    // Handle COD Payment
+    function handleCODPayment(orderData) {
+      orderData.status = 'confirmed';
+      orderData.paymentMethod = 'cod';
+      
+      saveOrder(orderData);
+      sessionStorage.removeItem('foramCart');
+      showToast('✦ Order confirmed! You will receive a call for confirmation.');
+      
+      setTimeout(() => {
+        window.location.href = 'order-success.html?orderId=' + encodeURIComponent(orderData.orderId);
+      }, 1500);
+    }
+
+    // Handle Razorpay Payment
+    function handleRazorpayPayment(orderData) {
+      try {
+        // Check if Razorpay is available
+        if (!window.Razorpay) {
+          showToast('✦ Payment system loading... Please wait and try again.');
+          console.error('Razorpay not loaded');
+          
+          // Try to load Razorpay script dynamically
+          const script = document.createElement('script');
+          script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+          script.onload = function() {
+            showToast('✦ Payment system loaded. Please try again.');
+          };
+          script.onerror = function() {
+            showToast('✦ Payment system failed to load. Please try Cash on Delivery.');
+          };
+          document.head.appendChild(script);
+          return;
+        }
+
+        const options = {
+          key: 'rzp_test_1IfG2w67Adymen', // IMPORTANT: Replace with your actual Razorpay test key from https://dashboard.razorpay.com/
+          amount: orderData.total * 100,
+          currency: 'INR',
+          name: 'Foram Watch House',
+          description: 'Luxury Watch Purchase',
+          receipt: orderData.orderId.substring(0, 40),
+          handler: function(response) {
+            try {
+              console.log('Payment successful:', response);
+              orderData.status = 'completed';
+              orderData.paymentMethod = 'online';
+              orderData.paymentId = response.razorpay_payment_id;
+              
+              saveOrder(orderData);
+              sessionStorage.removeItem('foramCart');
+              showToast('✦ Payment successful!');
+              
+              setTimeout(() => {
+                window.location.href = 'order-success.html?orderId=' + encodeURIComponent(orderData.orderId);
+              }, 800);
+            } catch (err) {
+              console.error('Handler error:', err);
+              showToast('✦ Error processing payment. Please contact support.');
+            }
+          },
+          prefill: {
+            name: orderData.firstName + ' ' + orderData.lastName,
+            email: orderData.email,
+            contact: orderData.phone
+          },
+          notes: {
+            address: orderData.address,
+            city: orderData.city,
+            state: orderData.state,
+            postal_code: orderData.postalCode
+          },
+          theme: {
+            color: '#C9A84C'
+          },
+          modal: {
+            ondismiss: function() {
+              showToast('✦ Payment cancelled. You can try again.');
+            }
+          }
+        };
+
+        console.log('Creating Razorpay instance with options:', options);
+        const rzp = new Razorpay(options);
+        
+        rzp.on('payment.failed', function(response) {
+          console.error('Payment failed:', response.error);
+          showToast('✦ Payment failed: ' + (response.error.description || 'Unknown error'));
+        });
+
+        rzp.open();
+
+      } catch (err) {
+        console.error('Razorpay error:', err);
+        showToast('✦ Payment error. Please try Cash on Delivery instead.');
+      }
+    }
+
+    // Handle Checkout Form Submit
+    function handleCheckoutSubmit(event) {
+      event.preventDefault();
+
+      try {
+        // Validate form
+        const firstName = document.getElementById('firstName').value.trim();
+        const lastName = document.getElementById('lastName').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const address = document.getElementById('address').value.trim();
+        const city = document.getElementById('city').value.trim();
+        const state = document.getElementById('state').value.trim();
+        const postalCode = document.getElementById('postalCode').value.trim();
+
+        if (!firstName || !lastName || !email || !phone || !address || !city || !state || !postalCode) {
+          showToast('✦ Please fill all required fields');
+          return;
+        }
+
+        // Validate email
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+          showToast('✦ Please enter a valid email');
+          return;
+        }
+
+        // Validate phone
+        if (phone.length < 10 || phone.length > 13) {
+          showToast('✦ Please enter a valid phone number');
+          return;
+        }
+
+        const cart = loadCart();
+        if (cart.length === 0) {
+          showToast('✦ Cart is empty');
+          return;
+        }
+
+        const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+        const orderId = generateOrderId();
+
+        const orderData = {
+          orderId,
+          firstName,
+          lastName,
+          email,
+          phone,
+          address,
+          city,
+          state,
+          postalCode,
+          cart,
+          total,
+          timestamp: new Date().toISOString(),
+          status: 'pending'
+        };
+
+        // Handle based on payment method
+        if (selectedPaymentMethod === 'cod') {
+          handleCODPayment(orderData);
+        } else {
+          handleRazorpayPayment(orderData);
+        }
+
+      } catch (err) {
+        console.error('Checkout error:', err);
+        showToast('✦ Error processing order. Please try again.');
+      }
+    }
+
+    // Setup form submission
+    function setupForm() {
+      const form = document.getElementById('checkoutForm');
+      if (form) {
+        form.addEventListener('submit', handleCheckoutSubmit);
+      }
+    }
+
+    // Initialize on page load
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function() {
+        initCheckout();
+        setupForm();
+      });
+    } else {
+      initCheckout();
+      setupForm();
+    }
+  </script>
+</body>
+</html>

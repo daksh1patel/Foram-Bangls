@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Foram Watch House — Luxury Timepieces</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  </head>
+<body>
+
+  <!-- ===== HEADER / NAV ===== -->
+  <header id="header">
+    <div class="header-top">
+      <span>Free Shipping on Orders Above ₹999 &nbsp;|&nbsp; Pure Gold Plating &nbsp;|&nbsp; 100% Authentic</span>
+    </div>
+    <nav class="navbar">
+      <div class="nav-logo">
+        <span class="logo-icon">♛</span>
+        <div>
+          <h1>Foram Bangle</h1>
+        </div>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#collections" class="nav-link">Collections</a></li>
+        <li><a href="#catalog" class="nav-link">Catalog</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="icon-btn" title="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="22" y2="22"/></svg></button>
+        <button class="icon-btn" title="Wishlist"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        <button class="cart-btn" id="cartBtn">
+          <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="hamburger" id="hamburger">&#9776;</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===== HERO SLIDER ===== -->
+  <section id="home" class="hero-slider">
+    <div class="slides-wrapper" id="slidesWrapper">
+
+      <div class="slide slide-1">
+        <div class="slide-overlay"></div>
+        <div class="slide-content">
+          <span class="slide-tag">New Arrival 2026</span>
+          <h2>Eternal Elegance<br/><em>Luxury Watches</em></h2>
+          <p>Handcrafted timepieces with precision engineering — wear the essence of timeless style</p>
+          <div class="slide-btns">
+            <a href="#catalog" class="btn-primary">Shop Now</a>
+            <a href="#collections" class="btn-outline">View Collection</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide slide-2">
+        <div class="slide-overlay"></div>
+        <div class="slide-content">
+          <span class="slide-tag">Bestseller</span>
+          <h2>Royal Collection<br/><em>Premium Timepieces</em></h2>
+          <p>Majestic watches for every occasion — elegance that tells time</p>
+          <div class="slide-btns">
+            <a href="#catalog" class="btn-primary">Explore</a>
+            <a href="#collections" class="btn-outline">View All</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide slide-3">
+        <div class="slide-overlay"></div>
+        <div class="slide-content">
+          <span class="slide-tag">Festival Special</span>
+          <h2>Smart & Classic<br/><em>Watch Collections</em></h2>
+          <p>Perfect timepieces for modern living, festivals, and celebrations</p>
+          <div class="slide-btns">
+            <a href="#catalog" class="btn-primary">Shop Bridal</a>
+            <a href="#collections" class="btn-outline">Learn More</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Slider Controls -->
+    <button class="slider-arrow prev" id="prevSlide">&#10094;</button>
+    <button class="slider-arrow next" id="nextSlide">&#10095;</button>
+    <div class="slider-dots" id="sliderDots">
+      <span class="dot active" data-index="0"></span>
+      <span class="dot" data-index="1"></span>
+      <span class="dot" data-index="2"></span>
+    </div>
+  </section>
+
+  <!-- ===== MARQUEE ===== -->
+  <div class="marquee-strip">
+    <div class="marquee-content">
+      <span>✦ 22K Gold Plating</span>
+      <span>✦ Hypoallergenic Metals</span>
+      <span>✦ Handcrafted Designs</span>
+      <span>✦ Festival Collections</span>
+      <span>✦ Bridal Jewellery</span>
+      <span>✦ Free Shipping ₹999+</span>
+      <span>✦ Easy Returns</span>
+      <span>✦ 22K Gold Plating</span>
+      <span>✦ Hypoallergenic Metals</span>
+      <span>✦ Handcrafted Designs</span>
+      <span>✦ Festival Collections</span>
+      <span>✦ Bridal Jewellery</span>
+    </div>
+  </div>
+
+  <!-- ===== STATS ===== -->
+  <section class="stats-bar">
+    <div class="stat-item">
+      <span class="stat-num" data-target="15000">0</span><span>+</span>
+      <p>Happy Customers</p>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-num" data-target="500">0</span><span>+</span>
+      <p>Unique Designs</p>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-num" data-target="12">0</span><span>+</span>
+      <p>Years of Craft</p>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-num" data-target="99">0</span><span>%</span>
+      <p>Satisfaction Rate</p>
+    </div>
+  </section>
+
+  <!-- ===== FEATURED COLLECTIONS ===== -->
+  <section id="collections" class="section collections-section">
+    <div class="section-header">
+      <span class="section-tag">Our Pride</span>
+      <h2 class="section-title">Featured Collections</h2>
+      <p class="section-sub">Explore our most-loved watch collections</p>
+    </div>
+    <div class="collections-grid">
+      <div class="collection-card large">
+        <div class="collection-img col-img-1"></div>
+        <div class="collection-info">
+          <h3>Luxury Watches</h3>
+          <p>42 Pieces</p>
+          <a href="#catalog" class="col-link">Shop Now →</a>
+        </div>
+      </div>
+      <div class="collection-card">
+        <div class="collection-img col-img-2"></div>
+        <div class="collection-info">
+          <h3>Automatic Watches</h3>
+          <p>128 Pieces</p>
+          <a href="#catalog" class="col-link">Shop Now →</a>
+        </div>
+      </div>
+      <div class="collection-card">
+        <div class="collection-img col-img-3"></div>
+        <div class="collection-info">
+          <h3>Quartz Watches</h3>
+          <p>95 Pieces</p>
+          <a href="#catalog" class="col-link">Shop Now →</a>
+        </div>
+      </div>
+      <div class="collection-card">
+        <div class="collection-img col-img-4"></div>
+        <div class="collection-info">
+          <h3>Smart Watches</h3>
+          <p>210 Pieces</p>
+          <a href="#catalog" class="col-link">Shop Now →</a>
+        </div>
+      </div>
+      <div class="collection-card">
+        <div class="collection-img col-img-5"></div>
+        <div class="collection-info">
+          <h3>Vintage Watches</h3>
+          <p>76 Pieces</p>
+          <a href="#catalog" class="col-link">Shop Now →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRODUCT CATALOG ===== -->
+  <section id="catalog" class="section catalog-section">
+    <div class="section-header">
+      <span class="section-tag">Browse</span>
+      <h2 class="section-title">Product Catalog</h2>
+      <p class="section-sub">Discover our handpicked luxury watches</p>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div class="filter-tabs">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="automatic">Automatic</button>
+      <button class="filter-btn" data-filter="quartz">Quartz</button>
+      <button class="filter-btn" data-filter="smart">Smart</button>
+      <button class="filter-btn" data-filter="vintage">Vintage</button>
+      <button class="filter-btn" data-filter="luxury">Luxury</button>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="products-grid" id="productsGrid">
+
+      <!-- Product Cards -->
+      <div class="product-card" data-category="luxury">
+        <div class="product-img-wrap">
+          <div class="product-img p-img-1"></div>
+          <span class="badge badge-new">New</span>
+          <div class="product-actions">
+            <button class="p-action-btn wishlist-btn" title="Wishlist">♡</button>
+            <button class="p-action-btn quick-view-btn" title="Quick View">⊕</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <span class="product-cat">Luxury</span>
+          <h4 class="product-name">Luxury Automatic Watch</h4>
+          <div class="product-rating">★★★★★ <span>(48)</span></div>
+          <div class="product-price">
+            <span class="price-new">₹12,999</span>
+            <span class="price-old">₹18,500</span>
+          </div>
+          <button class="add-cart-btn" data-name="Luxury Automatic Watch" data-price="12999">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="automatic">
+        <div class="product-img-wrap">
+          <div class="product-img p-img-2"></div>
+          <span class="badge badge-sale">Sale</span>
+          <div class="product-actions">
+            <button class="p-action-btn wishlist-btn" title="Wishlist">♡</button>
+            <button class="p-action-btn quick-view-btn" title="Quick View">⊕</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <span class="product-cat">Automatic</span>
+          <h4 class="product-name">Classic Leather Strap Watch</h4>
+          <div class="product-rating">★★★★☆ <span>(32)</span></div>
+          <div class="product-price">
+            <span class="price-new">₹8,999</span>
+            <span class="price-old">₹12,500</span>
+          </div>
+          <button class="add-cart-btn" data-name="Classic Leather Strap Watch" data-price="8999">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="smart">
+        <div class="product-img-wrap">
+          <div class="product-img p-img-3"></div>
+          <div class="product-actions">
+            <button class="p-action-btn wishlist-btn" title="Wishlist">♡</button>
+            <button class="p-action-btn quick-view-btn" title="Quick View">⊕</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <span class="product-cat">Smart</span>
+          <h4 class="product-name">Elegant Women's Smartwatch</h4>
+          <div class="product-rating">★★★★★ <span>(91)</span></div>
+          <div class="product-price">
+            <span class="price-new">₹4,999</span>
+            <span class="price-old">₹7,500</span>
+          </div>
+          <button class="add-cart-btn" data-name="Elegant Women's Smartwatch" data-price="4999">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="quartz">
+        <div class="product-img-wrap">
+          <div class="product-img p-img-4"></div>
+          <span class="badge badge-hot">Hot</span>
+          <div class="product-actions">
+            <button class="p-action-btn wishlist-btn" title="Wishlist">♡</button>
+            <button class="p-action-btn quick-view-btn" title="Quick View">⊕</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <span class="product-cat">Quartz</span>
+          <h4 class="product-name">Gold Plated Dress Watch</h4>
+          <div class="product-rating">★★★★★ <span>(67)</span></div>
+          <div class="product-price">
+            <span class="price-new">₹2,999</span>
+            <span class="price-old">₹4,500</span>
+          </div>
+          <button class="add-cart-btn" data-name="Gold Plated Dress Watch" data-price="2999">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="luxury">
+        <div class="product-img-wrap">
+          <div class="product-img p-img-5"></div>
+          <span class="badge badge-new">Premium</span>
+          <div class="product-actions">
+            <button class="p-action-btn wishlist-btn" title="Wishlist">♡</button>
+            <button class="p-action-btn quick-view-btn" title="Quick View">⊕</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <span class="product-cat">Luxury</span>
+          <h4 class="product-name">Premium Smart Watch</h4>
+          <div class="product-rating">★★★★★ <span>(22)</span></div>
+          <div class="product-price">
+            <span class="price-new">₹15,999</span>
+            <span class="price-old">₹22,500</span>
+          </div>
+          <button class="add-cart-btn" data-name="Premium Smart Watch" data-price="15999">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="automatic">
+        <div class="product-img-wrap">
+          <div class="product-img p-img-6"></div>
+          <div class="product-actions">
+            <button class="p-action-btn wishlist-btn" title="Wishlist">♡</button>
+            <button class="p-action-btn quick-view-btn" title="Quick View">⊕</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <span class="product-cat">Automatic</span>
+          <h4 class="product-name">Sporty Chronograph Watch</h4>
+          <div class="product-rating">★★★★★ <span>(35)</span></div>
+          <div class="product-price">
+            <span class="price-new">₹6,499</span>
+            <span class="price-old">₹9,500</span>
+          </div>
+          <button class="add-cart-btn" data-name="Sporty Chronograph Watch" data-price="6499">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="vintage">
+        <div class="product-img-wrap">
+          <div class="product-img p-img-7"></div>
+          <span class="badge badge-sale">-30%</span>
+          <div class="product-actions">
+            <button class="p-action-btn wishlist-btn" title="Wishlist">♡</button>
+            <button class="p-action-btn quick-view-btn" title="Quick View">⊕</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <span class="product-cat">Vintage</span>
+          <h4 class="product-name">Vintage Pocket Watch</h4>
+          <div class="product-rating">★★★★★ <span>(54)</span></div>
+          <div class="product-price">
+            <span class="price-new">₹3,499</span>
+            <span class="price-old">₹5,000</span>
+          </div>
+          <button class="add-cart-btn" data-name="Vintage Pocket Watch" data-price="3499">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="smart">
+        <div class="product-img-wrap">
+          <div class="product-img p-img-8"></div>
+          <span class="badge badge-hot">Trending</span>
+          <div class="product-actions">
+            <button class="p-action-btn wishlist-btn" title="Wishlist">♡</button>
+            <button class="p-action-btn quick-view-btn" title="Quick View">⊕</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <span class="product-cat">Smart</span>
+          <h4 class="product-name">Diamond Studded Smartwatch</h4>
+          <div class="product-rating">★★★★★ <span>(78)</span></div>
+          <div class="product-price">
+            <span class="price-new">₹9,999</span>
+            <span class="price-old">₹14,500</span>
+          </div>
+          <button class="add-cart-btn" data-name="Diamond Studded Smartwatch" data-price="9999">Add to Cart</button>
+        </div>
+      </div>
+
+
+
+
+    </div>
+
+    <div class="load-more-wrap">
+      <button class="btn-primary load-more-btn" id="loadMoreBtn">Load More Products</button>
+    </div>
+  </section>
+
+  <!-- ===== PROMO BANNER ===== -->
+  <section class="promo-banner">
+    <div class="promo-content">
+      <span class="promo-icon">♛</span>
+      <div>
+        <h2>Festival Season Sale — Up to 50% Off</h2>
+        <p>Limited time offer on luxury watches, smartwatches, and automatic collections. Use code <strong>WATCH50</strong> at checkout.</p>
+      </div>
+      <a href="#catalog" class="btn-primary">Grab the Deal</a>
+    </div>
+  </section>
+
+  <!-- ===== PRODUCT SLIDER (Trending Now) ===== -->
+  <section class="section trend-section">
+    <div class="section-header">
+      <span class="section-tag">Trending</span>
+      <h2 class="section-title">Trending Now</h2>
+      <p class="section-sub">Most loved by our customers this season</p>
+    </div>
+    <div class="trend-slider-wrap">
+      <button class="trend-arrow trend-prev" id="trendPrev">&#10094;</button>
+      <div class="trend-slider" id="trendSlider">
+
+        <div class="trend-card">
+          <div class="trend-img t-img-1"></div>
+          <div class="trend-info">
+            <h4>Meenakari Bangle Set</h4>
+            <p class="trend-price">₹1,099</p>
+            <button class="add-cart-btn" data-name="Meenakari Bangle Set" data-price="1099">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="trend-card">
+          <div class="trend-img t-img-2"></div>
+          <div class="trend-info">
+            <h4>Antique Gold Haar</h4>
+            <p class="trend-price">₹3,299</p>
+            <button class="add-cart-btn" data-name="Antique Gold Haar" data-price="3299">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="trend-card">
+          <div class="trend-img t-img-3"></div>
+          <div class="trend-info">
+            <h4>Gold Plated Maang Tikka</h4>
+            <p class="trend-price">₹599</p>
+            <button class="add-cart-btn" data-name="Gold Plated Maang Tikka" data-price="599">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="trend-card">
+          <div class="trend-img t-img-4"></div>
+          <div class="trend-info">
+            <h4>Pearl Fusion Necklace</h4>
+            <p class="trend-price">₹2,099</p>
+            <button class="add-cart-btn" data-name="Pearl Fusion Necklace" data-price="2099">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="trend-card">
+          <div class="trend-img t-img-5"></div>
+          <div class="trend-info">
+            <h4>Peacock Payal Set</h4>
+            <p class="trend-price">₹849</p>
+            <button class="add-cart-btn" data-name="Peacock Payal Set" data-price="849">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="trend-card">
+          <div class="trend-img t-img-6"></div>
+          <div class="trend-info">
+            <h4>Diamond-Cut Ring</h4>
+            <p class="trend-price">₹749</p>
+            <button class="add-cart-btn" data-name="Diamond-Cut Ring" data-price="749">Add to Cart</button>
+          </div>
+        </div>
+
+      </div>
+      <button class="trend-arrow trend-next" id="trendNext">&#10095;</button>
+    </div>
+    <div class="trend-dots" id="trendDots"></div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about" class="section about-section">
+    <div class="about-img-wrap">
+      <div class="about-img"></div>
+      <div class="about-badge">
+        <span class="badge-num">12+</span>
+        <span class="badge-txt">Years of Excellence</span>
+      </div>
+    </div>
+    <div class="about-content">
+      <span class="section-tag">Our Story</span>
+      <h2 class="section-title">Crafted With Love,<br/>Perfected Over Generations</h2>
+      <p>Foram Watch House was born from a deep passion for precision timekeeping. Each timepiece in our collection is meticulously crafted by skilled artisans who carry forward a rich heritage of watchmaking.</p>
+      <p>We specialize in 22K gold plated artificial jewellery that offers the look and feel of real gold at a fraction of the cost — perfect for everyday wear, festivals, and weddings.</p>
+      <ul class="about-features">
+        <li>✦ 22K Gold Plating on All Pieces</li>
+        <li>✦ Nickel-Free & Hypoallergenic</li>
+        <li>✦ Handcrafted by Skilled Artisans</li>
+        <li>✦ ISI Quality Certified</li>
+      </ul>
+      <a href="#catalog" class="btn-primary">Explore Our Work</a>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section class="section testimonials-section">
+    <div class="section-header">
+      <span class="section-tag">Reviews</span>
+      <h2 class="section-title">What Our Customers Say</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="t-stars">★★★★★</div>
+        <p>"Absolutely stunning bangles! The gold plating is so beautiful — everyone compliments me at every wedding. Quality is outstanding for the price."</p>
+        <div class="t-author">
+          <div class="t-avatar">P</div>
+          <div><strong>Priya Sharma</strong><span>Mumbai</span></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="t-stars">★★★★★</div>
+        <p>"I ordered the bridal set for my sister's wedding. The jewellery looked so real and royal! Delivery was fast and packaging was beautiful."</p>
+        <div class="t-author">
+          <div class="t-avatar">R</div>
+          <div><strong>Rekha Patel</strong><span>Ahmedabad</span></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="t-stars">★★★★★</div>
+        <p>"My go-to shop for all my watch needs! The automatic watches are my favourite — precise and elegant. Highly recommend Foram Watch House."</p>
+        <div class="t-author">
+          <div class="t-avatar">A</div>
+          <div><strong>Ananya Verma</strong><span>Delhi</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact" class="section contact-section">
+    <div class="section-header">
+      <span class="section-tag">Get in Touch</span>
+      <h2 class="section-title">Contact Us</h2>
+      <p class="section-sub">We'd love to hear from you</p>
+    </div>
+    <div class="contact-wrap">
+      <div class="contact-info">
+        <div class="contact-item">
+          <span class="c-icon">📍</span>
+          <div><strong>Address</strong><p>Foram Watch House<br/>Rajkot, Gujarat — 360003</p></div>
+        </div>
+        <div class="contact-item">
+          <span class="c-icon">📞</span>
+          <div><strong>Phone</strong><p>+91 9998412123</p></div>
+        </div>
+        <div class="contact-item">
+          <span class="c-icon">✉️</span>
+          <div><strong>Email</strong><p>foram@banglehouse.in</p></div>
+        </div>
+        <div class="contact-item">
+          <span class="c-icon">🕐</span>
+          <div><strong>Hours</strong><p>Mon – Sat: 10:00 AM – 8:00 PM<br/>Sunday: 11:00 AM – 6:00 PM</p></div>
+        </div>
+      </div>
+      <form class="contact-form" id="contactForm">
+        <div class="form-row">
+          <input type="text" placeholder="Your Name" required />
+          <input type="email" placeholder="Email Address" required />
+        </div>
+        <input type="text" placeholder="Subject" />
+        <textarea placeholder="Your message..." rows="5" required></textarea>
+        <button type="submit" class="btn-primary">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="nav-logo">
+          <span class="logo-icon">♛</span>
+          <div>
+            <h1>Foram</h1>
+            <p>Bangle House</p>
+          </div>
+        </div>
+        <p class="footer-desc">Bringing you the finest gold plated artificial jewellery since 2012. Handcrafted elegance for every occasion.</p>
+        <div class="social-links">
+          <a href="#" class="social-btn" title="Instagram">📷</a>
+          <a href="#" class="social-btn" title="Facebook">👍</a>
+          <a href="#" class="social-btn" title="WhatsApp">💬</a>
+          <a href="#" class="social-btn" title="YouTube">▶</a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#collections">Collections</a></li>
+          <li><a href="#catalog">Catalog</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="#catalog">Bangles</a></li>
+          <li><a href="#catalog">Necklaces</a></li>
+          <li><a href="#catalog">Earrings</a></li>
+          <li><a href="#catalog">Rings</a></li>
+          <li><a href="#catalog">Bridal Sets</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="order-tracking.html">Track Order</a></li>
+          <li><a href="#">Shipping Policy</a></li>
+          <li><a href="#">Return Policy</a></li>
+          <li><a href="#">Size Guide</a></li>
+          <li><a href="#">Care Instructions</a></li>
+          <li><a href="#">FAQs</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Foram Watch House. All rights reserved. Designed with ♛ for timepiece enthusiasts.</p>
+      <div class="payment-icons">
+        <span>💳 Visa</span><span>💳 Mastercard</span><span>📱 UPI</span><span>🏦 NetBanking</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== CART SIDEBAR ===== -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h3>Shopping Cart</h3>
+      <button class="close-cart" id="closeCart">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty">
+        <span>🛒</span>
+        <p>Your cart is empty</p>
+        <a href="#catalog" class="btn-primary" id="shopNowBtn">Shop Now</a>
+      </div>
+    </div>
+    <div class="cart-footer" id="cartFooter">
+      <div class="cart-total">
+        <span>Total:</span>
+        <span id="cartTotal">₹0</span>
+      </div>
+      <button class="btn-primary checkout-btn">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- ===== TOAST NOTIFICATION ===== -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ===== BACK TO TOP ===== -->
+  <button class="back-top" id="backTop">↑</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Confirmation — Foram Watch House</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    .success-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      margin-top: 80px;
+    }
+
+    .success-container {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 60px 40px;
+      max-width: 700px;
+      width: 100%;
+      text-align: center;
+      border: 2px solid var(--gold-light);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .success-icon {
+      font-size: 5rem;
+      margin-bottom: 20px;
+      animation: scaleIn 0.6s ease-out;
+    }
+
+    @keyframes scaleIn {
+      from {
+        transform: scale(0);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .success-title {
+      font-size: 2rem;
+      color: var(--dark);
+      margin-bottom: 10px;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .success-subtitle {
+      color: var(--text-light);
+      font-size: 1rem;
+      margin-bottom: 30px;
+    }
+
+    .order-info {
+      background: var(--cream);
+      border-radius: 10px;
+      padding: 30px;
+      margin: 30px 0;
+      border-left: 4px solid var(--gold);
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid #e0d5c0;
+    }
+
+    .info-row:last-child {
+      border-bottom: none;
+    }
+
+    .info-label {
+      color: var(--text-light);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .info-value {
+      color: var(--dark);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .order-id {
+      color: var(--gold-dark);
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      letter-spacing: 1px;
+    }
+
+    .items-section {
+      background: var(--cream);
+      border-radius: 10px;
+      padding: 20px;
+      margin: 30px 0;
+      text-align: left;
+    }
+
+    .items-section h4 {
+      color: var(--dark);
+      margin-bottom: 15px;
+      font-size: 1.1rem;
+    }
+
+    .item-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #e0d5c0;
+    }
+
+    .item-line:last-child {
+      border-bottom: none;
+    }
+
+    .item-name {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .item-qty {
+      color: var(--text-light);
+      font-size: 0.9rem;
+    }
+
+    .item-price {
+      color: var(--gold-dark);
+      font-weight: 700;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 15px;
+      padding-top: 15px;
+      border-top: 2px solid var(--gold);
+      font-size: 1.2rem;
+    }
+
+    .total-amount {
+      font-family: 'Playfair Display', serif;
+      color: var(--gold-dark);
+      font-weight: 700;
+    }
+
+    .status-badge {
+      display: inline-block;
+      background: #d4edda;
+      color: #155724;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      margin-bottom: 20px;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 14px;
+      margin-top: 30px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-action {
+      padding: 12px 28px;
+      border-radius: 6px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border: 2px solid var(--gold);
+      cursor: pointer;
+      transition: all 0.3s;
+      font-size: 0.85rem;
+    }
+
+    .btn-primary-action {
+      background: var(--gold);
+      color: var(--dark);
+    }
+
+    .btn-primary-action:hover {
+      background: var(--gold-dark);
+      border-color: var(--gold-dark);
+    }
+
+    .btn-secondary-action {
+      background: transparent;
+      color: var(--gold-dark);
+    }
+
+    .btn-secondary-action:hover {
+      background: var(--cream);
+    }
+
+    .tracking-section {
+      margin-top: 40px;
+      padding: 20px;
+      background: linear-gradient(135deg, rgba(201,168,76,0.05) 0%, rgba(201,168,76,0.02) 100%);
+      border-radius: 10px;
+    }
+
+    .tracking-steps {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+      position: relative;
+    }
+
+    .tracking-step {
+      flex: 1;
+      text-align: center;
+      position: relative;
+    }
+
+    .tracking-step::after {
+      content: '';
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      right: -50%;
+      height: 2px;
+      background: #ddd;
+      z-index: 0;
+    }
+
+    .tracking-step:last-child::after {
+      display: none;
+    }
+
+    .step-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #ddd;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 10px;
+      font-size: 1.2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-icon.active {
+      background: var(--gold);
+      color: var(--dark);
+    }
+
+    .step-label {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      font-weight: 600;
+    }
+
+    @media (max-width: 768px) {
+      .success-container {
+        padding: 40px 20px;
+      }
+
+      .success-title {
+        font-size: 1.6rem;
+      }
+
+      .action-buttons {
+        flex-direction: column;
+      }
+
+      .btn-action {
+        width: 100%;
+      }
+
+      .order-info,
+      .items-section {
+        padding: 15px;
+      }
+
+      .info-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header id="header">
+    <div class="header-top">
+      <span>Free Shipping on Orders Above ₹999 &nbsp;|&nbsp; Pure Gold Plating &nbsp;|&nbsp; 100% Authentic</span>
+    </div>
+    <nav class="navbar">
+      <div class="nav-logo">
+        <span class="logo-icon">♛</span>
+        <div>
+          <h1>Foram Watch</h1>
+        </div>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html#home" class="nav-link">Home</a></li>
+        <li><a href="index.html#collections" class="nav-link">Collections</a></li>
+        <li><a href="index.html#catalog" class="nav-link">Catalog</a></li>
+        <li><a href="index.html#about" class="nav-link">About</a></li>
+        <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="cart-btn" id="cartBtn">
+          <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="hamburger" id="hamburger">&#9776;</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Success Page -->
+  <main class="success-page">
+    <div class="success-container">
+      <div class="success-icon">✓</div>
+      <span class="status-badge">Payment Successful</span>
+      
+      <h1 class="success-title">Order Confirmed!</h1>
+      <p class="success-subtitle">Thank you for your purchase. Your order has been placed successfully.</p>
+
+      <!-- Order Info -->
+      <div class="order-info">
+        <div class="info-row">
+          <span class="info-label">Order ID:</span>
+          <span class="info-value order-id" id="orderId">ORD-000000</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Customer Name:</span>
+          <span class="info-value" id="customerName">—</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Email:</span>
+          <span class="info-value" id="customerEmail">—</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Order Date:</span>
+          <span class="info-value" id="orderDate">—</span>
+        </div>
+      </div>
+
+      <!-- Items Section -->
+      <div class="items-section">
+        <h4>📦 Order Items</h4>
+        <div id="itemsList"></div>
+        <div class="total-row">
+          <span>Total Amount:</span>
+          <span class="total-amount" id="totalAmount">₹0</span>
+        </div>
+      </div>
+
+      <!-- Tracking Section -->
+      <div class="tracking-section">
+        <h4 class="section-subtitle">Order Status</h4>
+        <div class="tracking-steps">
+          <div class="tracking-step">
+            <div class="step-icon active">✓</div>
+            <div class="step-label">Confirmed</div>
+          </div>
+          <div class="tracking-step">
+            <div class="step-icon">📦</div>
+            <div class="step-label">Packaging</div>
+          </div>
+          <div class="tracking-step">
+            <div class="step-icon">🚚</div>
+            <div class="step-label">Shipped</div>
+          </div>
+          <div class="tracking-step">
+            <div class="step-icon">📍</div>
+            <div class="step-label">Delivered</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="action-buttons">
+        <a href="index.html" class="btn-action btn-primary-action">Continue Shopping</a>
+        <button class="btn-action btn-secondary-action" id="printBtn">Print Receipt</button>
+      </div>
+
+      <p class="order-note">
+        ✓ A confirmation email has been sent to your email address.<br>
+        ✓ You can track your order using your Order ID above.
+      </p>
+    </div>
+  </main>
+
+  <script>
+    // Get Order ID from URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const orderId = urlParams.get('orderId');
+
+    // Load order from localStorage
+    function loadOrder(orderId) {
+      const orders = JSON.parse(localStorage.getItem('foramOrders') || '[]');
+      return orders.find(o => o.orderId === orderId);
+    }
+
+    // Initialize success page
+    function initializeSuccessPage() {
+      if (!orderId) {
+        window.location.href = 'index.html';
+        return;
+      }
+
+      const order = loadOrder(orderId);
+      
+      if (!order) {
+        window.location.href = 'index.html';
+        return;
+      }
+
+      // Populate order details
+      document.getElementById('orderId').textContent = order.orderId;
+      document.getElementById('customerName').textContent = order.firstName + ' ' + order.lastName;
+      document.getElementById('customerEmail').textContent = order.email;
+      
+      const orderDate = new Date(order.timestamp).toLocaleDateString('en-IN', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+      document.getElementById('orderDate').textContent = orderDate;
+
+      // Populate items
+      const itemsList = document.getElementById('itemsList');
+      itemsList.innerHTML = order.cart.map(item => `
+        <div class="item-line">
+          <div>
+            <span class="item-name">${item.name}</span>
+            <span class="item-qty"> × ${item.qty}</span>
+          </div>
+          <span class="item-price">₹${(item.price * item.qty).toLocaleString('en-IN')}</span>
+        </div>
+      `).join('');
+
+      // Populate total
+      document.getElementById('totalAmount').textContent = `₹${order.total.toLocaleString('en-IN')}`;
+    }
+
+    // Print receipt
+    document.getElementById('printBtn').addEventListener('click', () => {
+      window.print();
+    });
+
+    // Initialize on load
+    initializeSuccessPage();
+  </script>
+</body>
+</html>
